@@ -1,0 +1,70 @@
+{
+  "name": "dsh-pkce-guard",
+  "version": "0.1.0",
+  "description": "Zero-token OAuth 2.1 & OIDC PKCE auditor: flags implicit URL tokens, missing or plain PKCE code_challenge, missing OAuth state CSRF checks, loose redirect_uri prefix/substring matches, and unverified base64-split ID token payloads, plus a S256 PKCE + HMAC state flow generator.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "client.js",
+    "cordis.patch.yml",
+    "screenshots.json",
+    "server/",
+    "assets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./assets/icon-180.png",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "oauth",
+    "oidc",
+    "pkce",
+    "security",
+    "csrf"
+  ],
+  "author": "MeliodasYa",
+  "license": "MIT",
+  "homepage": "https://github.com/MeliodasYa/dsh-pkce-guard#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MeliodasYa/dsh-pkce-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MeliodasYa/dsh-pkce-guard/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "validate": "node scripts/validate.mjs",
+    "check": "npm run validate && npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
